@@ -1,0 +1,61 @@
+name: Build Offline Android APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: 2. Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 3. Setup Java 17 (for Android Build)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: 4. Bundle Offline KaTeX into www/libs/katex
+        run: |
+          npm init -y
+          npm install --no-save katex@0.16.11
+          mkdir -p www/libs/katex
+          cp node_modules/katex/dist/katex.min.css www/libs/katex/
+          cp node_modules/katex/dist/katex.min.js www/libs/katex/
+          cp node_modules/katex/dist/contrib/auto-render.min.js www/libs/katex/
+          cp -r node_modules/katex/dist/fonts www/libs/katex/
+          ls -la www/libs/katex
+
+      - name: 5. Initialize Capacitor & Android Project
+        run: |
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npx cap init "Math Practice 11" "com.math.practice11" --web-dir www
+          npx cap add android
+          npx cap sync android
+
+      - name: 6. Build Debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: 7. Rename & Upload APK Artifact
+        run: |
+          mkdir -p release-apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk release-apk/Math-Practice-11-Ex4.1.apk
+
+      - name: 8. Publish Downloadable APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Math-Practice-11-Offline-APK
+          path: release-apk/Math-Practice-11-Ex4.1.apk
+          retention-days: 30
