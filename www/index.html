@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1B365D" />
+  <title>Class 11 Math Practice — Exercise 4.1</title>
+
+  <!-- Offline-first KaTeX CSS (auto-falls back to CDN during web preview) -->
+  <link
+    rel="stylesheet"
+    href="libs/katex/katex.min.css"
+    onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css';"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ================= TOP APP BAR ================= -->
+  <header class="app-header">
+    <div class="header-left">
+      <button id="btn-back" class="icon-btn hidden" aria-label="Back to Questions">
+        ←
+      </button>
+      <div class="header-titles">
+        <h1 id="header-title">Exercise 4.1</h1>
+        <p id="header-subtitle">Higher Order Derivatives</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="btn-formulas" class="pill-btn" type="button">📐 Formulas</button>
+    </div>
+  </header>
+
+  <!-- ================= HOME VIEW (QUESTION LIST) ================= -->
+  <main id="view-home" class="container">
+    <section class="progress-card">
+      <div class="progress-top">
+        <div>
+          <div class="progress-label">Aap ki Practice Progress</div>
+          <div id="progress-text" class="progress-count">0 / 14 Completed</div>
+        </div>
+        <button id="btn-reset-all" class="text-danger-btn" type="button">Reset</button>
+      </div>
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill" style="width: 0%;"></div>
+      </div>
+      <p class="progress-note">
+        Har sawal step-by-step solve karein. Sahi option tick karein to agla step khulega!
+      </p>
+    </section>
+
+    <section id="question-list" class="question-list" aria-label="Questions"></section>
+  </main>
+
+  <!-- ================= PRACTICE VIEW (STEP-BY-STEP) ================= -->
+  <main id="view-practice" class="container hidden">
+    <!-- Problem Statement Card -->
+    <section class="problem-card">
+      <div class="problem-meta">
+        <span id="practice-badge" class="badge">Q.1</span>
+        <span id="practice-topic" class="topic-tag">Topic</span>
+        <span id="step-counter" class="step-counter">Step 1 / 4</span>
+      </div>
+      <div id="problem-text" class="problem-text math-scroll"></div>
+      <div class="trick-wrap">
+        <button id="btn-trick" class="trick-toggle" type="button">💡 Easy Trick Dekhein</button>
+        <div id="trick-box" class="trick-box hidden"></div>
+      </div>
+    </section>
+
+    <!-- Solved Steps Notebook -->
+    <section id="notebook-section" class="notebook-section hidden">
+      <div class="section-label">📓 Aap ke Solved Steps</div>
+      <div id="notebook-list" class="notebook-list"></div>
+    </section>
+
+    <!-- Active Step Interactive Card -->
+    <section id="active-step-card" class="step-card">
+      <div id="step-title" class="step-title"></div>
+      <div id="step-prompt" class="step-prompt"></div>
+
+      <div id="options-list" class="options-list"></div>
+
+      <div id="feedback-box" class="feedback-box hidden"></div>
+
+      <div class="step-footer">
+        <button id="btn-hint" class="hint-btn" type="button">💡 Hint Chahiye?</button>
+      </div>
+      <div id="hint-box" class="hint-box hidden"></div>
+    </section>
+
+    <!-- Question Completed Card -->
+    <section id="complete-card" class="complete-card hidden">
+      <div class="complete-icon">🎉</div>
+      <h2>Shabash! Sawal Mukammal Hua</h2>
+      <p id="complete-stats" class="complete-stats"></p>
+      <div class="final-answer-box">
+        <div class="final-answer-label">✓ Verified Book Final Answer</div>
+        <div id="final-answer-text" class="final-answer-math math-scroll"></div>
+      </div>
+      <div class="complete-actions">
+        <button id="btn-retry-q" class="secondary-btn" type="button">↻ Dobara Practice</button>
+        <button id="btn-next-q" class="primary-btn" type="button">Agla Sawal →</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FORMULA SHEET MODAL ================= -->
+  <div id="formula-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2>📐 Quick Formula Sheet</h2>
+        <button id="btn-close-modal" class="icon-btn-dark" aria-label="Close">✕</button>
+      </div>
+      <div id="formula-list" class="formula-list"></div>
+    </div>
+  </div>
+
+  <!-- ================= SCRIPTS (OFFLINE FIRST + CDN FALLBACK) ================= -->
+  <script src="data/ex4_1.js"></script>
+  <script src="libs/katex/katex.min.js"></script>
+  <script src="libs/katex/auto-render.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
